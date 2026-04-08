@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Presentación — Estructura Organizacional CTRL</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --white: #FFFFFF;
+  --bg-soft: #F6F7F9;
+  --bg-page: #F4F5F7;
+  --ink: #1A1A1A;
+  --ink-soft: #4A4A4A;
+  --muted: #8A8A8A;
+  --line: #E4E6EA;
+  --teal: #5EBFB5;
+  --teal-dark: #3F8F89;
+  --teal-light: #E8F4F2;
+  --navy: #1E2A44;
+  --navy-soft: #2A3A5A;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
+
+body {
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+  background:var(--bg-page);
+  color:var(--ink);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+a { color:inherit; text-decoration:none; }
+
+/* Top nav bar (shared) */
+.topbar {
+  position:sticky; top:0; z-index:100;
+  background:rgba(255,255,255,0.95);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner {
+  max-width:1200px; margin:0 auto;
+  padding:18px 32px;
+  display:flex; justify-content:space-between; align-items:center;
+}
+.topbar .logos { display:flex; align-items:center; gap:24px; }
+.topbar .logos img { height:28px; width:auto; display:block; }
+.topbar .divider { width:1px; height:20px; background:var(--line); }
+.topbar .back {
+  font-size:13px; color:var(--muted); font-weight:500;
+  display:inline-flex; align-items:center; gap:8px;
+  padding:8px 16px; border-radius:6px;
+  transition:all 0.2s;
+}
+.topbar .back:hover { background:var(--bg-soft); color:var(--ink); }
+
+/* Document container */
+.container {
+  max-width:820px; margin:0 auto;
+  padding:64px 32px 120px 32px;
+  background:var(--white);
+  min-height:calc(100vh - 70px);
+}
+
+/* Typography */
+h1, h2, h3, h4 { font-family:'Inter',sans-serif; letter-spacing:-0.01em; }
+h1 { font-size:44px; line-height:1.1; font-weight:800; color:var(--ink); margin-bottom:20px; }
+h2 { font-size:30px; line-height:1.2; font-weight:700; color:var(--ink); margin-top:60px; margin-bottom:20px; }
+h3 { font-size:20px; line-height:1.3; font-weight:700; color:var(--navy); margin-top:36px; margin-bottom:12px; }
+h4 { font-size:16px; font-weight:700; color:var(--ink); }
+
+p { font-size:16px; line-height:1.7; color:var(--ink-soft); margin-bottom:16px; }
+
+.eyebrow {
+  font-size:11px; font-weight:700; letter-spacing:2.5px;
+  color:var(--teal-dark); text-transform:uppercase;
+  margin-bottom:12px;
+}
+
+.accent-line { width:48px; height:3px; background:var(--teal); margin:24px 0 28px 0; border-radius:2px; }
+
+.lead {
+  font-size:18px; line-height:1.6; color:var(--ink);
+  font-weight:400;
+  margin-bottom:32px;
+}
+
+.muted { color:var(--muted); font-size:14px; }
+.italic { font-style:italic; }
+
+/* Lists */
+ul { list-style:none; padding:0; margin:0 0 24px 0; }
+ul li {
+  position:relative; padding:8px 0 8px 26px;
+  font-size:15px; line-height:1.6; color:var(--ink-soft);
+}
+ul li::before {
+  content:''; position:absolute; left:0; top:16px;
+  width:8px; height:8px; background:var(--teal); border-radius:2px;
+}
+
+/* Callout / quote */
+.callout {
+  background:var(--bg-soft);
+  border-left:4px solid var(--teal);
+  padding:24px 28px;
+  border-radius:4px;
+  margin:28px 0;
+}
+.callout .label {
+  font-size:11px; font-weight:700; letter-spacing:2px;
+  color:var(--teal-dark); text-transform:uppercase;
+  margin-bottom:10px;
+}
+.callout h4 { font-size:17px; margin-bottom:8px; }
+.callout p { font-size:15px; margin-bottom:0; }
+.callout.navy { background:var(--navy); border-left-color:var(--teal); }
+.callout.navy .label { color:var(--teal); }
+.callout.navy h4, .callout.navy p { color:#FFFFFF; }
+.callout.navy p { color:#BCC4D2; }
+
+blockquote {
+  border-left:4px solid var(--teal);
+  padding:12px 28px;
+  margin:28px 0;
+  font-style:italic;
+  font-size:18px;
+  color:var(--ink);
+}
+blockquote cite {
+  display:block;
+  font-style:normal;
+  font-size:13px;
+  color:var(--muted);
+  margin-top:10px;
+}
+
+/* Two-column compare */
+.compare {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  margin:28px 0;
+}
+.compare .col {
+  background:var(--white);
+  border:1px solid var(--line);
+  border-top:3px solid var(--teal);
+  padding:24px 24px 28px 24px;
+  border-radius:6px;
+}
+.compare .col.neutral { border-top-color:#D0D3D8; background:var(--bg-soft); }
+.compare .col .label {
+  font-size:10px; font-weight:700; letter-spacing:2px;
+  color:var(--teal-dark); text-transform:uppercase;
+  margin-bottom:16px;
+}
+.compare .col.neutral .label { color:var(--muted); }
+.compare .col ul li { font-size:14px; padding-left:22px; }
+.compare .col ul li::before { width:6px; height:6px; top:15px; }
+.compare .col.neutral ul li::before { background:#B0B4BB; }
+
+/* Approvals table */
+table.approvals {
+  width:100%;
+  border-collapse:collapse;
+  margin:24px 0;
+  font-size:14px;
+}
+table.approvals thead th {
+  background:var(--navy);
+  color:#FFFFFF;
+  text-align:left;
+  padding:14px 16px;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:0.3px;
+}
+table.approvals tbody td {
+  padding:13px 16px;
+  border-bottom:1px solid var(--line);
+  color:var(--ink);
+}
+table.approvals tbody tr:nth-child(even) { background:var(--bg-soft); }
+table.approvals tbody tr:last-child td { border-bottom:none; }
+
+/* Deliverable cards (landing) */
+.deliverable {
+  display:block;
+  background:var(--white);
+  border:1px solid var(--line);
+  border-left:4px solid var(--teal);
+  border-radius:10px;
+  padding:28px 32px;
+  margin-bottom:16px;
+  transition:all 0.25s ease;
+}
+.deliverable:hover {
+  border-color:var(--teal);
+  transform:translateY(-2px);
+  box-shadow:0 12px 32px rgba(30,42,68,0.08);
+}
+.deliverable.secondary { border-left-color:#B8D8D3; }
+.deliverable .label {
+  font-size:10px; font-weight:700; letter-spacing:2px;
+  color:var(--teal-dark); text-transform:uppercase;
+  margin-bottom:8px;
+}
+.deliverable h3 {
+  font-size:22px; font-weight:700; color:var(--ink);
+  margin:0 0 12px 0;
+}
+.deliverable p {
+  font-size:14px; line-height:1.6; color:var(--ink-soft);
+  margin-bottom:20px;
+}
+.deliverable .btn {
+  display:inline-flex; align-items:center; gap:8px;
+  padding:12px 24px;
+  background:var(--navy);
+  color:#FFFFFF;
+  border-radius:6px;
+  font-size:13px; font-weight:600;
+  letter-spacing:0.3px;
+  transition:background 0.2s;
+}
+.deliverable.secondary .btn { background:var(--teal-dark); }
+.deliverable .btn:hover { background:#0F1A30; }
+.deliverable.secondary .btn:hover { background:#2F6E6A; }
+.deliverable .btn::after { content:'→'; font-size:16px; }
+
+/* Footer */
+.page-footer {
+  max-width:1200px; margin:0 auto;
+  padding:40px 32px 60px 32px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+}
+
+/* Table of contents */
+.toc {
+  background:var(--bg-soft);
+  border-radius:8px;
+  padding:28px 32px;
+  margin:32px 0 48px 0;
+}
+.toc h4 {
+  font-size:11px; font-weight:700; letter-spacing:2px;
+  color:var(--teal-dark); text-transform:uppercase;
+  margin-bottom:16px;
+}
+.toc ol { list-style:none; counter-reset:item; padding:0; }
+.toc ol li {
+  counter-increment:item;
+  padding:6px 0;
+  font-size:14px;
+  color:var(--ink-soft);
+  border-bottom:1px solid var(--line);
+}
+.toc ol li:last-child { border-bottom:none; }
+.toc ol li a { display:flex; gap:12px; transition:color 0.15s; }
+.toc ol li a:hover { color:var(--teal-dark); }
+.toc ol li a::before {
+  content:counter(item,decimal-leading-zero);
+  color:var(--teal);
+  font-weight:700;
+  min-width:28px;
+}
+
+/* Role section in master doc */
+.role-section {
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:32px 36px;
+  margin:28px 0;
+}
+.role-section .role-person {
+  font-size:14px;
+  font-weight:600;
+  font-style:italic;
+  color:var(--teal-dark);
+  margin-bottom:18px;
+}
+.role-section .purpose {
+  font-size:16px;
+  font-style:italic;
+  color:var(--ink);
+  padding-bottom:20px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:24px;
+}
+
+@media (max-width:720px) {
+  h1 { font-size:32px; }
+  h2 { font-size:24px; }
+  .container { padding:40px 20px 80px 20px; }
+  .compare { grid-template-columns:1fr; }
+  .topbar-inner { padding:14px 20px; }
+  .topbar .logos { gap:14px; }
+  .topbar .logos img { height:22px; }
+  table.approvals { font-size:12px; }
+  table.approvals thead th, table.approvals tbody td { padding:10px 10px; }
+}
+
+/* ==== Presentación estilos ==== */
+.deck-hero {
+  background:var(--navy);
+  color:#FFFFFF;
+  padding:100px 32px 80px 32px;
+  text-align:center;
+}
+.deck-hero .eyebrow { color:var(--teal); }
+.deck-hero h1 { color:#FFFFFF; font-size:56px; margin-bottom:16px; }
+.deck-hero .subtitle { font-size:18px; color:#BCC4D2; font-style:italic; margin-top:16px; }
+
+.slide-section {
+  max-width:980px;
+  margin:0 auto;
+  padding:80px 32px;
+  border-bottom:1px solid var(--line);
+  background:var(--white);
+}
+.slide-section:last-child { border-bottom:none; }
+.slide-section .slide-num {
+  font-size:11px; font-weight:700; letter-spacing:2px;
+  color:var(--muted); text-transform:uppercase;
+  margin-bottom:12px;
+}
+.slide-section h2 { font-size:40px; margin-top:0; margin-bottom:20px; }
+
+.grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin:32px 0; }
+.grid-2 { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; margin:32px 0; }
+.grid-4 { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin:32px 0; }
+
+.card {
+  background:var(--white);
+  border:1px solid var(--line);
+  border-left:4px solid var(--teal);
+  border-radius:8px;
+  padding:24px 26px;
+}
+.card .num { font-size:32px; font-weight:800; color:var(--teal); margin-bottom:8px; line-height:1; }
+.card h4 { font-size:16px; margin-bottom:10px; }
+.card p { font-size:14px; color:var(--ink-soft); margin:0; }
+.card .sub { font-size:12px; color:var(--muted); font-style:italic; }
+
+/* KPI big stat */
+.kpi-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:14px; margin:32px 0; }
+.kpi {
+  background:var(--white);
+  border:1px solid var(--line);
+  border-left:3px solid var(--teal);
+  border-radius:8px;
+  padding:22px 16px;
+  text-align:center;
+}
+.kpi .big {
+  font-size:42px;
+  font-weight:800;
+  color:var(--teal);
+  line-height:1;
+  margin-bottom:12px;
+}
+.kpi .lbl {
+  font-size:12px;
+  line-height:1.4;
+  color:var(--ink);
+  margin-bottom:10px;
+}
+.kpi .hoy {
+  font-size:10px;
+  color:var(--muted);
+  font-style:italic;
+  padding-top:10px;
+  border-top:1px solid var(--line);
+}
+
+/* Org chart */
+.orgchart {
+  padding:40px 20px;
+  background:var(--bg-soft);
+  border-radius:10px;
+  margin:32px 0;
+}
+.org-level {
+  display:flex;
+  justify-content:center;
+  gap:16px;
+  margin-bottom:8px;
+  flex-wrap:wrap;
+}
+.org-box {
+  background:var(--white);
+  border:1px solid var(--line);
+  border-top:3px solid var(--teal);
+  border-radius:6px;
+  padding:14px 18px;
+  min-width:170px;
+  text-align:center;
+}
+.org-box.navy { border-top-color:var(--navy); }
+.org-box.muted { background:#EEF0F3; border-top-color:#C6CAD0; }
+.org-box .t { font-size:11px; font-weight:700; letter-spacing:1px; color:var(--ink); text-transform:uppercase; }
+.org-box .n { font-size:12px; font-style:italic; color:var(--muted); margin-top:4px; }
+.org-connector {
+  height:24px;
+  width:1px;
+  background:var(--muted);
+  margin:0 auto;
+}
+
+@media (max-width:820px) {
+  .grid-3, .grid-4, .kpi-grid { grid-template-columns:1fr 1fr; }
+  .grid-2 { grid-template-columns:1fr; }
+  .deck-hero h1 { font-size:36px; }
+  .slide-section { padding:56px 24px; }
+  .slide-section h2 { font-size:30px; }
+}
+@media (max-width:520px) {
+  .grid-3, .grid-4, .kpi-grid { grid-template-columns:1fr; }
+}
+</style>
+
+</head>
+<body>
+<nav class="topbar">
+  <div class="topbar-inner">
+    <div class="logos">
+      <img src="assets/ctrl-logo.png" alt="CTRL">
+      <div class="divider"></div>
+      <img src="assets/enlinea-logo.png" alt="EnLínea Solutions">
+    </div>
+    <a href="index.html" class="back">← Volver al índice</a>
+  </div>
+</nav>
+
+<section class="deck-hero">
+  <p class="eyebrow">Presentación ejecutiva</p>
+  <h1>Estructura Organizacional</h1>
+  <div class="accent-line" style="background:var(--teal); margin:24px auto 0 auto;"></div>
+  <p class="subtitle">Diagnóstico del equipo, 6 roles definidos, cadenas de aprobación y plan de 4 semanas</p>
+</section>
+
+<section class="slide-section">
+  <p class="slide-num">01 · Contexto</p>
+  <h2>Por qué estamos aquí</h2>
+  <p class="lead">CTRL opera hoy con 6 personas internas más freelancers audiovisuales: José y Valeria (socios), Fiorella (área creativa), Karla (administración), y Valeria y Laura (community managers). Los dos socios concentran las aprobaciones y gran parte de la ejecución operativa. Los 3 problemas concretos abajo.</p>
+  <div class="grid-3">
+    <div class="card"><div class="num">01</div><h4>Los socios ejecutan tareas operativas</h4><p>Cotizar proveedores, responder WhatsApp, coordinar logística de eventos, aprobar piezas, subir contenido al Drive. Tareas que caen dentro del alcance del equipo — pero los socios se meten porque no hay cadena de aprobación definida.</p></div>
+    <div class="card"><div class="num">02</div><h4>Los clientes no toman al CM como interlocutor</h4><p>En las entrevistas aparecieron casos concretos de producciones frenadas semanas enteras porque el cliente solo responde cuando se comunica José o Valeria directamente, no al CM asignado.</p></div>
+    <div class="card"><div class="num">03</div><h4>Toda la operación vive en WhatsApp</h4><p>Karla revisa 50-80 grupos de WhatsApp cada mañana para ponerse al día. Sin tablero de proyectos, las decisiones se pierden y los socios terminan respondiendo lo mismo en 3 grupos distintos.</p></div>
+  </div>
+</section>
+
+<section class="slide-section">
+  <p class="slide-num">02 · Metodología</p>
+  <h2>Cómo llegamos a esta propuesta</h2>
+  <div class="grid-4">
+    <div class="card"><div class="num">01</div><h4>Entrevistas 1:1</h4><p>Con los miembros del equipo: José, Valeria (socia), Fiorella, Karla, Valeria (CM) y Laura.</p></div>
+    <div class="card"><div class="num">02</div><h4>Mapeo del día</h4><p>Lista de todas las tareas que hacen los dueños en un día normal.</p></div>
+    <div class="card"><div class="num">03</div><h4>Análisis de fricciones</h4><p>Dónde se rompe el flujo: post-venta, eventos, contenido, pagos, aprobaciones.</p></div>
+    <div class="card"><div class="num">04</div><h4>Diseño de estructura</h4><p>Roles, cadenas de aprobación, ritmos de reunión y herramientas.</p></div>
+  </div>
+  <blockquote>Todo lo que sigue viene directo de las entrevistas con el equipo interno de CTRL.</blockquote>
+</section>
+
+<section class="slide-section">
+  <p class="slide-num">03 · Diagnóstico</p>
+  <h2>Qué encontramos</h2>
+  <div class="grid-2">
+    <div class="card"><h4>Los dueños están haciendo trabajo del equipo</h4><p>Cotizar, pagar, despachar, coordinar proveedores, responder clientes. Tareas operativas que consumen más del 70% del día.</p></div>
+    <div class="card"><h4>La función de dirección creativa no está formalizada</h4><p>Hoy Fiorella ya hace dirección de arte, supervisión de CMs, coordinación con freelancers audiovisuales y desarrollo de piezas clave. El rol existe en la práctica pero no figura en el organigrama, y por eso los socios terminan aprobando cada pieza.</p></div>
+    <div class="card"><h4>No hay post-venta estructurada</h4><p>Cuando el cliente aprueba la propuesta, arranca el caos: nadie sabe quién coordina qué.</p></div>
+    <div class="card"><h4>Los eventos no tienen un responsable en sitio</h4><p>El día del evento, los socios terminan cargando logística, staff, proveedores e imprevistos porque no hay un PM con autoridad para resolver en vivo.</p></div>
+    <div class="card"><h4>Contradicciones entre socios</h4><p>José dice A, Valeria dice B. El equipo queda paralizado esperando alineación.</p></div>
+    <div class="card"><h4>Reuniones sin ritmo</h4><p>No hay reuniones fijas de seguimiento. Todo se resuelve sobre la marcha, vía mensaje.</p></div>
+  </div>
+</section>
+
+<section class="slide-section">
+  <p class="slide-num">04 · Causa raíz</p>
+  <h2>Faltan cadenas de aprobación definidas</h2>
+  <p class="lead">CTRL arrancó con dos personas haciendo todo. Hoy son 6 personas internas más freelancers, pero los procesos de aprobación siguen siendo los mismos. Cada cotización, cada cambio de proveedor y cada respuesta a cliente puede terminar rebotando entre José y Valeria — y a veces con resultados contradictorios que bloquean al equipo.</p>
+  <div class="compare">
+    <div class="col neutral">
+      <div class="label">Síntoma</div>
+      <h4 style="color:var(--ink); margin-bottom:10px;">Los socios sobrecargados, el equipo trancado</h4>
+      <p style="font-size:14px; color:var(--ink-soft);">Todo pasa por José o Valeria. Cuando sus agendas no coinciden, los proyectos se frenan. Cuando se contradicen, el equipo queda esperando quién decide.</p>
+    </div>
+    <div class="col">
+      <div class="label">Causa</div>
+      <h4 style="color:var(--ink); margin-bottom:10px;">Sin tabla de aprobación por tipo de decisión</h4>
+      <p style="font-size:14px; color:var(--ink-soft);">No hay una regla escrita de quién aprueba cotizaciones, gastos, contrataciones, propuestas o cambios creativos. La propuesta define esa tabla en la sección 13.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide-section">
+  <p class="slide-num">05 · Principios</p>
+  <h2>Las reglas del juego</h2>
+  <div class="grid-3">
+    <div class="card"><div class="num">1</div><h4>Cada tarea tiene un dueño</h4><p>Una sola persona responsable. Los demás apoyan, no duplican.</p></div>
+    <div class="card"><div class="num">2</div><h4>Los dueños aprueban, no ejecutan</h4><p>Su trabajo es estrategia y visión. Lo operativo baja al equipo.</p></div>
+    <div class="card"><div class="num">3</div><h4>Una sola voz por decisión</h4><p>Protocolo claro de quién decide qué cuando hay contradicción.</p></div>
+    <div class="card"><div class="num">4</div><h4>WhatsApp no es el sistema</h4><p>Los proyectos viven en un tablero. WhatsApp es para alertas.</p></div>
+    <div class="card"><div class="num">5</div><h4>Ritmo &gt; urgencia</h4><p>Reuniones fijas cortas. Menos improvisación, más previsibilidad.</p></div>
+    <div class="card"><div class="num">6</div><h4>Escalabilidad desde el diseño</h4><p>La estructura aguanta más clientes sin sumar caos.</p></div>
+  </div>
+</section>
+
+<section class="slide-section">
+  <p class="slide-num">06 · Estructura</p>
+  <h2>Organigrama propuesto</h2>
+  <div class="orgchart">
+    <div class="org-level">
+      <div class="org-box navy"><div class="t">Gerencia Creativa</div><div class="n">José</div></div>
+      <div class="org-box navy"><div class="t">Gerencia Operativa</div><div class="n">Valeria</div></div>
+    </div>
+    <div class="org-connector"></div>
+    <div class="org-level">
+      <div class="org-box"><div class="t">Dirección Creativa</div><div class="n">Fiorella</div></div>
+      <div class="org-box"><div class="t">Project Manager</div><div class="n">Laura (candidata)</div></div>
+      <div class="org-box"><div class="t">Administración</div><div class="n">Karla</div></div>
+    </div>
+    <div class="org-connector"></div>
+    <div class="org-level">
+      <div class="org-box"><div class="t">Community Mgr</div><div class="n">Valeria (CM)</div></div>
+      <div class="org-box"><div class="t">Community Mgr</div><div class="n">Laura</div></div>
+      <div class="org-box"><div class="t">Producción</div><div class="n">Freelancers audiovisuales</div></div>
+      <div class="org-box muted"><div class="t">Proveedores</div><div class="n">Externos</div></div>
+    </div>
+  </div>
+  <p><strong>Dos líneas de mando claras.</strong> José se enfoca en creatividad y relación con clientes top. Valeria en operación, finanzas y cierre. Debajo, un PM que coordina y una dirección creativa que ejecuta.</p>
+</section>
+
+<section class="slide-section">
+  <p class="slide-num">07 · Roles</p>
+  <h2>Gerencia Creativa — José</h2>
+  <p class="lead">Lidera la dirección creativa macro de los proyectos y la relación directa con los clientes principales. Responsable del cierre comercial de nuevos clientes grandes.</p>
+
+    <div class="compare">
+      <div class="col">
+        <div class="label">Se encarga de</div>
+        <ul><li>Relación directa con los clientes principales de CTRL</li><li>Dirección creativa macro: concepto, tono, narrativa por cliente</li><li>Aprobación final de piezas creativas y propuestas grandes</li><li>Venta consultiva y cierre de nuevos clientes grandes</li><li>Reunión semanal con Dirección Creativa y PM</li></ul>
+      </div>
+      <div class="col neutral">
+        <div class="label">No le corresponde</div>
+        <ul><li>Cotizar proveedores (lo hace Administración)</li><li>Coordinar logística de eventos (lo hace PM)</li><li>Responder mensajes operativos de clientes (lo hace PM)</li><li>Hacer piezas en Illustrator / editar videos (lo hace Dir. Creativa)</li><li>Pagos, facturación, cuentas (lo hace Administración)</li></ul>
+      </div>
+    </div>
+    
+</section>
+
+<section class="slide-section">
+  <p class="slide-num">08 · Roles</p>
+  <h2>Gerencia Operativa — Valeria</h2>
+  <p class="lead">Responsable de finanzas, flujo de caja, cobros y márgenes de CTRL. Supervisa al equipo interno y toma las decisiones operativas del día a día (contratación, presupuestos, cierres de proyecto).</p>
+  
+    <div class="compare">
+      <div class="col">
+        <div class="label">Se encarga de</div>
+        <ul><li>Supervisión general del equipo y ritmos de trabajo</li><li>Finanzas, flujo de caja, cobros, control de márgenes</li><li>Relación con clientes en temas contractuales y de cierre</li><li>Contratación, despidos, evaluaciones de desempeño</li><li>Reuniones semanales 1:1 con PM y Administración</li></ul>
+      </div>
+      <div class="col neutral">
+        <div class="label">No le corresponde</div>
+        <ul><li>Hacer seguimiento táctico de cada proyecto (lo hace PM)</li><li>Pagar proveedores uno por uno (lo hace Administración)</li><li>Responder cada mensaje de WhatsApp del cliente (lo hace PM)</li><li>Cargar contenido al Drive del cliente (lo hace Administración)</li><li>Resolver imprevistos de evento en sitio (lo hace PM)</li></ul>
+      </div>
+    </div>
+    
+</section>
+
+<section class="slide-section">
+  <p class="slide-num">09 · Roles</p>
+  <h2>Dirección Creativa — Fiorella</h2>
+  <p class="lead">Responsable de la dirección de arte y la calidad visual de todo lo que sale de CTRL. Supervisa a los Community Managers y coordina a los freelancers audiovisuales en la ejecución creativa.</p>
+  
+    <div class="compare">
+      <div class="col">
+        <div class="label">Se encarga de</div>
+        <ul><li>Dirección de arte y conceptos para cada proyecto</li><li>Supervisión de Community Managers en contenido y estética</li><li>Coordinación creativa de los freelancers de producción audiovisual</li><li>Desarrollo de piezas clave (moodboards, storyboards, layouts)</li><li>Curaduría del portafolio visual de la agencia</li></ul>
+      </div>
+      <div class="col neutral">
+        <div class="label">No le corresponde</div>
+        <ul><li>Coordinar proveedores y logística (lo hace PM)</li><li>Controlar presupuestos (lo hace PM / Administración)</li><li>Responder mensajes operativos de clientes (lo hace PM)</li><li>Agenda y horarios del equipo (lo hace PM)</li><li>Cotizaciones con proveedores (lo hace Administración)</li></ul>
+      </div>
+    </div>
+    
+</section>
+
+<section class="slide-section">
+  <p class="slide-num">10 · Roles</p>
+  <h2>Project Manager — Laura</h2>
+  <p class="lead">Coordina la ejecución de proyectos (producciones y eventos) de principio a fin: cronograma, presupuesto operativo, comunicación diaria con clientes y seguimiento de entregas del equipo.</p>
+  
+    <div class="compare">
+      <div class="col">
+        <div class="label">Se encarga de</div>
+        <ul><li>Coordinación de producciones audiovisuales end-to-end</li><li>Planificación y coordinación de eventos (pre, durante, post)</li><li>Seguimiento de deadlines y gestión de avance del equipo</li><li>Gestión del presupuesto operativo aprobado por proyecto</li><li>Comunicación operativa con clientes (día a día del proyecto)</li></ul>
+      </div>
+      <div class="col neutral">
+        <div class="label">No le corresponde</div>
+        <ul><li>Aprobar creatividad final (lo hace Dir. Creativa / José)</li><li>Aprobar gastos fuera de presupuesto (lo hace Valeria)</li><li>Hacer community management (lo hacen los CMs)</li><li>Editar videos o diseñar piezas (lo hace Dir. Creativa)</li><li>Negociar contratos nuevos (lo hacen los socios)</li></ul>
+      </div>
+    </div>
+    
+  <p style="margin-top:16px;"><a href="rol-project-manager.html" style="color:var(--teal-dark); font-weight:600;">Ver documento individual de este rol →</a></p>
+</section>
+
+<section class="slide-section">
+  <p class="slide-num">11 · Roles</p>
+  <h2>Administración</h2>
+  <p class="lead">Maneja cotizaciones con proveedores, facturación, cobros, pagos y control de gastos por proyecto. Da soporte operativo a PM y socios. Hoy el rol lo ocupa Karla; el perfil descrito aquí queda listo como referencia si en algún momento deciden ajustar o reemplazar el puesto.</p>
+  
+    <div class="compare">
+      <div class="col">
+        <div class="label">Se encarga de</div>
+        <ul><li>Cotizaciones con proveedores (dentro del presupuesto aprobado)</li><li>Facturación, cobros y control de gastos por proyecto</li><li>Pagos a proveedores y staff freelance</li><li>Subir contenido final aprobado al Drive del cliente</li><li>Soporte operativo a PM y socios</li></ul>
+      </div>
+      <div class="col neutral">
+        <div class="label">No le corresponde</div>
+        <ul><li>Decidir qué proveedor se usa (lo deciden PM o socios)</li><li>Aprobar gastos fuera de presupuesto (lo hace Valeria)</li><li>Coordinar creatividad (lo hace Dir. Creativa)</li><li>Gestionar clientes directamente (lo hace PM o socios)</li><li>Crear contenido visual (lo hace Dir. Creativa)</li></ul>
+      </div>
+    </div>
+    
+  <p style="margin-top:16px;"><a href="rol-administracion.html" style="color:var(--teal-dark); font-weight:600;">Ver documento individual de este rol →</a></p>
+</section>
+
+<section class="slide-section">
+  <p class="slide-num">12 · Roles</p>
+  <h2>Community Managers — Valeria (CM) y Laura</h2>
+  <p class="lead">Hoy son dos personas: Valeria (CM) y Laura, cada una con su cartera fija de clientes. Gestionan las redes sociales de los clientes asignados: calendario de contenido, publicaciones, respuesta a comentarios y DMs, y reportes mensuales.</p>
+  
+    <div class="compare">
+      <div class="col">
+        <div class="label">Se encarga de</div>
+        <ul><li>Calendario mensual de contenido por cliente asignado</li><li>Publicaciones diarias en redes (feed, stories, reels)</li><li>Respuesta a comentarios y DMs de los clientes asignados</li><li>Reportes mensuales de métricas y desempeño</li><li>Reunión semanal con Dirección Creativa para alineación</li></ul>
+      </div>
+      <div class="col neutral">
+        <div class="label">No le corresponde</div>
+        <ul><li>Decidir presupuesto de pauta (lo hace PM o socios)</li><li>Editar videos largos de producción (lo hacen los freelancers audiovisuales)</li><li>Cotizar producciones nuevas (lo hace PM)</li><li>Hablar con el cliente de temas fuera de redes (lo hace PM)</li><li>Aprobar la línea creativa (lo hace Dir. Creativa)</li></ul>
+      </div>
+    </div>
+    
+</section>
+
+<section class="slide-section">
+  <p class="slide-num">13 · Flujos</p>
+  <h2>Quién aprueba qué</h2>
+  <p class="lead">Para evitar contradicciones entre socios, cada tipo de decisión tiene un dueño único de aprobación.</p>
+  <table class="approvals">
+    <thead><tr><th>Tipo de decisión</th><th>Aprueba</th><th>Consulta a</th><th>Ejecuta</th></tr></thead>
+    <tbody>
+      <tr><td>Propuesta creativa grande</td><td>José</td><td>Valeria</td><td>Dir. Creativa</td></tr>
+      <tr><td>Precio a cliente nuevo</td><td>Valeria</td><td>José</td><td>PM</td></tr>
+      <tr><td>Contratación de freelance</td><td>PM</td><td>Valeria</td><td>Administración</td></tr>
+      <tr><td>Gasto fuera de presupuesto</td><td>Valeria</td><td>PM</td><td>Administración</td></tr>
+      <tr><td>Proveedor nuevo de producción</td><td>PM</td><td>José (si creativo)</td><td>Administración</td></tr>
+      <tr><td>Cambio de línea creativa</td><td>José</td><td>Dir. Creativa</td><td>Dir. Creativa</td></tr>
+      <tr><td>Cobro atrasado / cliente difícil</td><td>Valeria</td><td>—</td><td>Administración</td></tr>
+      <tr><td>Calendario de contenido mensual</td><td>Dir. Creativa</td><td>PM</td><td>CM del cliente</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="slide-section">
+  <p class="slide-num">14 · Flujos</p>
+  <h2>Ritmos de reunión</h2>
+  <p class="lead">Pocas reuniones, cortas, fijas. Para que el equipo sepa cuándo se decide qué.</p>
+  <div class="grid-3">
+    <div class="card"><div class="label" style="font-size:10px; font-weight:700; letter-spacing:1.5px; color:var(--teal-dark); text-transform:uppercase; margin-bottom:6px;">Lun · 9:00 am · 30 min</div><h4>Weekly kickoff</h4><p class="sub">Todo el equipo</p><p>Alineación de la semana: qué entrega cada quién, qué imprevistos se ven venir.</p></div>
+    <div class="card"><div class="label" style="font-size:10px; font-weight:700; letter-spacing:1.5px; color:var(--teal-dark); text-transform:uppercase; margin-bottom:6px;">Lun · 10:00 am · 45 min</div><h4>Socios + PM</h4><p class="sub">José, Valeria, Laura</p><p>Estado de proyectos, decisiones pendientes, prioridades. Aquí los socios sueltan el día a día.</p></div>
+    <div class="card"><div class="label" style="font-size:10px; font-weight:700; letter-spacing:1.5px; color:var(--teal-dark); text-transform:uppercase; margin-bottom:6px;">Mié · 3:00 pm · 30 min</div><h4>Creativa semanal</h4><p class="sub">Dir. Creativa + CMs</p><p>Revisión de calendarios de contenido, piezas en curso, aprobaciones de línea por cliente.</p></div>
+    <div class="card"><div class="label" style="font-size:10px; font-weight:700; letter-spacing:1.5px; color:var(--teal-dark); text-transform:uppercase; margin-bottom:6px;">Vie · 4:00 pm · 30 min</div><h4>Cierre semanal</h4><p class="sub">PM + Administración</p><p>Qué se facturó, qué se cobró, qué quedó pendiente. Cierre limpio de la semana.</p></div>
+    <div class="card"><div class="label" style="font-size:10px; font-weight:700; letter-spacing:1.5px; color:var(--teal-dark); text-transform:uppercase; margin-bottom:6px;">1° del mes · 2 horas</div><h4>Dirección mensual</h4><p class="sub">Los dos socios</p><p>Números del mes, pipeline, decisiones estratégicas. Sin el equipo, sin operación.</p></div>
+    <div class="card"><div class="label" style="font-size:10px; font-weight:700; letter-spacing:1.5px; color:var(--teal-dark); text-transform:uppercase; margin-bottom:6px;">Según proyecto</div><h4>Kickoff de producción</h4><p class="sub">PM + equipo del proyecto</p><p>Antes de cada producción o evento. Brief, deadlines, responsables, presupuesto.</p></div>
+  </div>
+</section>
+
+<section class="slide-section">
+  <p class="slide-num">15 · Flujos</p>
+  <h2>Herramientas y canales</h2>
+  <p class="lead">Una herramienta por tipo de información. Nada se duplica.</p>
+  <div class="grid-3">
+    <div class="card"><div class="label" style="font-size:10px; font-weight:700; letter-spacing:1.5px; color:var(--teal-dark); text-transform:uppercase; margin-bottom:6px;">Gestor de proyectos</div><h4>Notion</h4><p>Tablero único donde vive cada proyecto: tareas, deadlines, responsables, estado. CTRL ya lo usa — esto es formalizarlo.</p></div>
+    <div class="card"><div class="label" style="font-size:10px; font-weight:700; letter-spacing:1.5px; color:var(--teal-dark); text-transform:uppercase; margin-bottom:6px;">Drive del cliente</div><h4>Google Drive</h4><p>Entregables finales. Cada cliente tiene su carpeta. Administración sube lo aprobado.</p></div>
+    <div class="card"><div class="label" style="font-size:10px; font-weight:700; letter-spacing:1.5px; color:var(--teal-dark); text-transform:uppercase; margin-bottom:6px;">Finanzas</div><h4>Excel / Sheets maestro</h4><p>Cobros, pagos, flujo de caja, margen por proyecto. Lo mueve Administración, lo revisa Valeria.</p></div>
+    <div class="card"><div class="label" style="font-size:10px; font-weight:700; letter-spacing:1.5px; color:var(--teal-dark); text-transform:uppercase; margin-bottom:6px;">WhatsApp</div><h4>Solo alertas</h4><p>Urgencias reales, no gestión. Los grupos quedan como canal del CM y PM.</p></div>
+    <div class="card"><div class="label" style="font-size:10px; font-weight:700; letter-spacing:1.5px; color:var(--teal-dark); text-transform:uppercase; margin-bottom:6px;">Calendario</div><h4>Google Calendar</h4><p>Reuniones fijas, grabaciones, eventos. Todo el equipo mira el mismo calendario.</p></div>
+    <div class="card"><div class="label" style="font-size:10px; font-weight:700; letter-spacing:1.5px; color:var(--teal-dark); text-transform:uppercase; margin-bottom:6px;">Propuestas</div><h4>Drive interno CTRL</h4><p>Plantillas de cotización, propuestas enviadas, contratos. Un solo lugar.</p></div>
+  </div>
+</section>
+
+<section class="slide-section">
+  <p class="slide-num">16 · Implementación</p>
+  <h2>Plan por etapas — a su ritmo</h2>
+  <p style="font-size:15px; color:var(--ink-soft); margin-bottom:8px;">Las cuatro etapas se pueden escalonar al ritmo que ustedes definan. El orden importa, los tiempos no.</p>
+  <div class="grid-4">
+    <div class="card"><div class="label" style="font-size:10px; font-weight:700; letter-spacing:1.5px; color:var(--teal-dark); text-transform:uppercase; margin-bottom:6px;">Etapa 1</div><h4>Alineación interna</h4><ul><li>Reunión con el equipo</li><li>Entrega formal de roles</li><li>Conversación con Laura sobre el rol PM</li><li>Arrancar reuniones fijas</li></ul></div>
+    <div class="card"><div class="label" style="font-size:10px; font-weight:700; letter-spacing:1.5px; color:var(--teal-dark); text-transform:uppercase; margin-bottom:6px;">Etapa 2</div><h4>Setup de herramientas y ritmos</h4><ul><li>Formalizar el uso de Notion</li><li>WhatsApp solo alertas</li><li>Primer ciclo de aprobaciones</li><li>Primera semana de Laura como PM</li></ul></div>
+    <div class="card"><div class="label" style="font-size:10px; font-weight:700; letter-spacing:1.5px; color:var(--teal-dark); text-transform:uppercase; margin-bottom:6px;">Etapa 3</div><h4>Ajuste de Administración</h4><ul><li>Cuando ustedes lo decidan</li><li>Comparar rol actual contra el perfil del documento</li><li>Ajustar, reemplazar o dejar igual según decisión</li><li>Sin fecha forzada</li></ul></div>
+    <div class="card"><div class="label" style="font-size:10px; font-weight:700; letter-spacing:1.5px; color:var(--teal-dark); text-transform:uppercase; margin-bottom:6px;">Etapa 4</div><h4>Estabilización y revisión</h4><ul><li>Feedback del equipo</li><li>Ajustes finales</li><li>Consolidación del ritmo</li><li>Primer reporte con los KPIs del tracker</li></ul></div>
+  </div>
+</section>
+
+<section class="slide-section">
+  <p class="slide-num">17 · Indicadores</p>
+  <h2>Cómo medir que la estructura funciona</h2>
+  <p class="lead">Cinco indicadores revisables cada mes en la reunión de dirección. El detalle de cómo medir cada uno, la frecuencia y las metas por fase están en el entregable <a href="kpis-guia.html" style="color:var(--teal);">Guía de KPIs y Tracker</a> — incluye el Excel listo para llenar.</p>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="big">≥60%</div><div class="lbl">del tiempo de los socios en estrategia, venta y dirección creativa</div><div class="hoy">Mide: log semanal de horas por categoría</div></div>
+    <div class="kpi"><div class="big">0</div><div class="lbl">decisiones trancadas por contradicción entre socios</div><div class="hoy">Mide: conteo semanal del PM</div></div>
+    <div class="kpi"><div class="big">100%</div><div class="lbl">proyectos activos cargados en el tablero Notion</div><div class="hoy">Mide: revisión quincenal del PM</div></div>
+    <div class="kpi"><div class="big">&lt;24h</div><div class="lbl">respuesta a mensajes operativos de clientes</div><div class="hoy">Mide: promedio mensual por cuenta</div></div>
+    <div class="kpi"><div class="big">100%</div><div class="lbl">asistencia a las reuniones fijas del mes</div><div class="hoy">Mide: checklist mensual</div></div>
+  </div>
+</section>
+
+<section class="slide-section">
+  <p class="slide-num">18 · Cierre</p>
+  <h2>Próximos pasos</h2>
+  <p style="font-size:18px; line-height:1.5; color:var(--ink); margin:24px 0;">Este entregable define la estructura. La implementación está pensada en cuatro etapas que ustedes avanzan al ritmo que decidan — sin fechas forzadas. Recomendación práctica: empezar por la Etapa 1 (anuncio interno del modelo y activación de la reunión fija de dirección) cuando lo vean oportuno.</p>
+  <div class="accent-line"></div>
+  <p style="font-size:14px; color:var(--ink-soft);">Cualquier ajuste al alcance o a los roles se trabaja directamente con EnLínea Solutions antes del arranque.</p>
+  <p style="margin-top:32px;"><a href="index.html" style="color:var(--teal-dark); font-weight:600;">← Volver al índice del entregable</a></p>
+</section>
+
+<footer class="page-footer">
+  Preparado por <strong style="color:var(--ink);">EnLínea Solutions</strong> · Juan David Valdés · jvaldes@enlineasolutions.com · Abril 2026
+</footer>
+</body>
+</html>

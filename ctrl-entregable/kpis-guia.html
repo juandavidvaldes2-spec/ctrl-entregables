@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía de KPIs y Tracker — CTRL × EnLínea</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --white: #FFFFFF;
+  --bg-soft: #F6F7F9;
+  --bg-page: #F4F5F7;
+  --ink: #1A1A1A;
+  --ink-soft: #4A4A4A;
+  --muted: #8A8A8A;
+  --line: #E4E6EA;
+  --teal: #5EBFB5;
+  --teal-dark: #3F8F89;
+  --teal-light: #E8F4F2;
+  --navy: #1E2A44;
+  --navy-soft: #2A3A5A;
+  --green: #2E8B57;
+  --amber: #D9A443;
+  --red: #C0504D;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+  background:var(--bg-page);
+  color:var(--ink);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+a { color:inherit; text-decoration:none; }
+
+.topbar {
+  position:sticky; top:0; z-index:100;
+  background:rgba(255,255,255,0.95);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner {
+  max-width:1200px; margin:0 auto;
+  padding:18px 32px;
+  display:flex; justify-content:space-between; align-items:center;
+}
+.topbar .logos { display:flex; align-items:center; gap:24px; }
+.topbar .logos img { height:28px; width:auto; display:block; }
+.topbar .divider { width:1px; height:20px; background:var(--line); }
+.topbar .back {
+  font-size:13px; color:var(--muted); font-weight:500;
+  display:inline-flex; align-items:center; gap:8px;
+  padding:8px 16px; border-radius:6px;
+  transition:all 0.2s;
+}
+.topbar .back:hover { background:var(--bg-soft); color:var(--ink); }
+
+.container {
+  max-width:880px; margin:0 auto;
+  padding:64px 32px 120px 32px;
+  background:var(--white);
+  min-height:calc(100vh - 70px);
+}
+
+h1, h2, h3, h4 { font-family:'Inter',sans-serif; letter-spacing:-0.01em; }
+h1 { font-size:44px; line-height:1.1; font-weight:800; color:var(--ink); margin-bottom:20px; }
+h2 { font-size:28px; line-height:1.2; font-weight:700; color:var(--ink); margin-top:64px; margin-bottom:20px; }
+h3 { font-size:19px; line-height:1.3; font-weight:700; color:var(--navy); margin-top:36px; margin-bottom:12px; }
+h4 { font-size:16px; font-weight:700; color:var(--ink); }
+
+p { font-size:16px; line-height:1.7; color:var(--ink-soft); margin-bottom:16px; }
+
+.eyebrow {
+  font-size:11px; font-weight:700; letter-spacing:2.5px;
+  color:var(--teal-dark); text-transform:uppercase;
+  margin-bottom:12px;
+}
+.accent-line { width:48px; height:3px; background:var(--teal); margin:24px 0 28px 0; border-radius:2px; }
+.lead { font-size:18px; line-height:1.6; color:var(--ink); font-weight:400; margin-bottom:32px; }
+.muted { color:var(--muted); font-size:14px; }
+
+ul { list-style:none; padding:0; margin:0 0 24px 0; }
+ul li {
+  position:relative; padding:8px 0 8px 26px;
+  font-size:15px; line-height:1.6; color:var(--ink-soft);
+}
+ul li::before {
+  content:''; position:absolute; left:0; top:16px;
+  width:8px; height:8px; background:var(--teal); border-radius:2px;
+}
+
+.callout {
+  background:var(--bg-soft);
+  border-left:4px solid var(--teal);
+  padding:24px 28px;
+  border-radius:4px;
+  margin:28px 0;
+}
+.callout .label {
+  font-size:11px; font-weight:700; letter-spacing:2px;
+  color:var(--teal-dark); text-transform:uppercase;
+  margin-bottom:10px;
+}
+.callout h4 { font-size:17px; margin-bottom:8px; }
+.callout p { font-size:15px; margin-bottom:0; }
+.callout.navy { background:var(--navy); border-left-color:var(--teal); }
+.callout.navy .label { color:var(--teal); }
+.callout.navy h4, .callout.navy p { color:#FFFFFF; }
+.callout.navy p { color:#BCC4D2; }
+
+.toc {
+  background:var(--bg-soft);
+  border-radius:8px;
+  padding:28px 32px;
+  margin:32px 0 48px 0;
+}
+.toc h4 {
+  font-size:11px; font-weight:700; letter-spacing:2px;
+  color:var(--teal-dark); text-transform:uppercase;
+  margin-bottom:16px;
+}
+.toc ol { list-style:none; counter-reset:item; padding:0; }
+.toc ol li {
+  counter-increment:item;
+  padding:6px 0;
+  font-size:14px;
+  color:var(--ink-soft);
+  border-bottom:1px solid var(--line);
+}
+.toc ol li:last-child { border-bottom:none; }
+.toc ol li a { display:flex; gap:12px; transition:color 0.15s; }
+.toc ol li a:hover { color:var(--teal-dark); }
+.toc ol li a::before {
+  content:counter(item,decimal-leading-zero);
+  color:var(--teal);
+  font-weight:700;
+  min-width:28px;
+}
+
+/* KPI card */
+.kpi-card {
+  background:var(--white);
+  border:1px solid var(--line);
+  border-left:4px solid var(--teal);
+  border-radius:8px;
+  padding:24px 28px;
+  margin:16px 0;
+}
+.kpi-card h4 {
+  font-size:17px;
+  color:var(--navy);
+  margin-bottom:6px;
+}
+.kpi-card .kpi-meta {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px 24px;
+  margin-top:14px;
+  padding-top:14px;
+  border-top:1px solid var(--line);
+}
+.kpi-card .kpi-meta div {
+  font-size:13px;
+  color:var(--ink-soft);
+}
+.kpi-card .kpi-meta .lbl {
+  display:block;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1.5px;
+  color:var(--muted);
+  text-transform:uppercase;
+  margin-bottom:3px;
+}
+.kpi-card .kpi-meta strong { color:var(--ink); font-weight:600; }
+
+.role-block {
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:28px 32px;
+  margin:32px 0;
+}
+.role-block h3 {
+  margin-top:0;
+  padding-bottom:12px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:18px;
+}
+.role-block .role-owner {
+  font-size:13px;
+  font-style:italic;
+  color:var(--teal-dark);
+  font-weight:600;
+  margin-left:12px;
+}
+
+/* Color scale example */
+.scale {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin:20px 0;
+}
+.scale div {
+  padding:14px 16px;
+  border-radius:6px;
+  font-size:13px;
+  font-weight:600;
+  color:#FFFFFF;
+  text-align:center;
+}
+.scale .s-green { background:var(--green); }
+.scale .s-amber { background:var(--amber); }
+.scale .s-red { background:var(--red); }
+
+table.steps {
+  width:100%;
+  border-collapse:collapse;
+  margin:24px 0;
+  font-size:14px;
+}
+table.steps thead th {
+  background:var(--navy);
+  color:#FFFFFF;
+  text-align:left;
+  padding:14px 16px;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:0.3px;
+}
+table.steps tbody td {
+  padding:13px 16px;
+  border-bottom:1px solid var(--line);
+  color:var(--ink);
+  vertical-align:top;
+}
+table.steps tbody tr:nth-child(even) { background:var(--bg-soft); }
+table.steps tbody tr:last-child td { border-bottom:none; }
+
+.download-box {
+  background:var(--navy);
+  border-radius:10px;
+  padding:32px 36px;
+  margin:40px 0;
+  color:#FFFFFF;
+  text-align:center;
+}
+.download-box h4 { color:#FFFFFF; font-size:20px; margin-bottom:10px; }
+.download-box p { color:#BCC4D2; font-size:15px; margin-bottom:18px; }
+.download-box a {
+  display:inline-block;
+  background:var(--teal);
+  color:var(--navy);
+  padding:14px 28px;
+  border-radius:6px;
+  font-weight:700;
+  font-size:14px;
+  letter-spacing:0.3px;
+  transition:background 0.2s;
+}
+.download-box a:hover { background:#7FD3C2; }
+
+.page-footer {
+  max-width:1200px; margin:0 auto;
+  padding:40px 32px 60px 32px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+}
+
+/* ============ Ejemplo hipotético ============ */
+.scenario {
+  background:#F9FAFB;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:28px 32px;
+  margin:28px 0;
+}
+.scenario .scene-label {
+  display:inline-block;
+  font-size:10px; font-weight:700; letter-spacing:2px;
+  color:#FFFFFF; background:var(--teal-dark);
+  padding:4px 10px; border-radius:4px;
+  text-transform:uppercase;
+  margin-bottom:12px;
+}
+.scenario h4 { font-size:18px; color:var(--navy); margin-bottom:6px; }
+.scenario .narration { font-size:14.5px; color:var(--ink-soft); margin:10px 0 18px; line-height:1.65; }
+.scenario .narration strong { color:var(--ink); }
+
+.mock-sheet {
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0;
+  margin:18px 0;
+  font-family:'Inter',sans-serif;
+  font-size:13px;
+  background:#FFF;
+  border-radius:8px;
+  overflow:hidden;
+  border:1px solid #D0D3D8;
+  box-shadow:0 2px 8px rgba(30,42,68,0.06);
+}
+.mock-sheet th {
+  background:#2A3A5A;
+  color:#FFFFFF;
+  font-weight:700;
+  padding:11px 6px;
+  text-align:center;
+  border-right:1px solid #1E2A44;
+  font-size:10.5px;
+  letter-spacing:0.5px;
+  text-transform:uppercase;
+}
+.mock-sheet th:first-child {
+  text-align:left;
+  padding-left:16px;
+  min-width:210px;
+}
+.mock-sheet th:last-child { border-right:none; }
+.mock-sheet td {
+  padding:14px 6px;
+  text-align:center;
+  border-right:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  font-weight:700;
+  color:var(--ink);
+  font-size:14px;
+}
+.mock-sheet tr:last-child td { border-bottom:none; }
+.mock-sheet td:last-child { border-right:none; }
+.mock-sheet td:first-child {
+  text-align:left;
+  padding-left:16px;
+  font-weight:500;
+  color:var(--ink-soft);
+  font-size:13px;
+  background:#F6F7F9;
+}
+.mock-sheet .c-green { background:#D6EFE0; color:#1F6B3D; }
+.mock-sheet .c-amber { background:#FBE8C2; color:#8A6210; }
+.mock-sheet .c-red { background:#F2CFCD; color:#8A2520; }
+.mock-sheet .c-empty { background:#FFFFFF; color:#C4C8CF; font-weight:400; }
+.mock-sheet .c-target {
+  background:#FFF8D1;
+  border:2px dashed #D9A443;
+  position:relative;
+  color:#8A6210;
+}
+.mock-sheet .c-target::after {
+  content:'← acá va';
+  position:absolute;
+  left:calc(100% + 8px);
+  top:50%;
+  transform:translateY(-50%);
+  font-size:11px;
+  color:#8A6210;
+  font-weight:700;
+  white-space:nowrap;
+  background:#FFF8D1;
+  padding:3px 8px;
+  border-radius:4px;
+  border:1px solid #D9A443;
+}
+
+.calc-box {
+  background:#FFFFFF;
+  border:1px solid var(--line);
+  border-left:4px solid var(--teal);
+  border-radius:6px;
+  padding:16px 20px;
+  margin:16px 0;
+  font-size:14px;
+  color:var(--ink-soft);
+}
+.calc-box .cmath {
+  display:block;
+  font-family:'JetBrains Mono', Menlo, Monaco, monospace;
+  font-size:17px;
+  font-weight:700;
+  color:var(--navy);
+  margin:6px 0 10px 0;
+  letter-spacing:0.2px;
+}
+.calc-box .pill {
+  display:inline-block;
+  padding:5px 14px;
+  border-radius:20px;
+  font-weight:700;
+  font-size:13px;
+  letter-spacing:0.3px;
+  text-transform:uppercase;
+}
+.calc-box .pill.green { background:#D6EFE0; color:#1F6B3D; }
+.calc-box .pill.amber { background:#FBE8C2; color:#8A6210; }
+.calc-box .pill.red { background:#F2CFCD; color:#8A2520; }
+
+.rule-list {
+  background:var(--navy);
+  border-radius:10px;
+  padding:26px 32px;
+  margin:32px 0;
+  color:#FFFFFF;
+}
+.rule-list .label {
+  font-size:10px; font-weight:700; letter-spacing:2px;
+  color:var(--teal); text-transform:uppercase;
+  margin-bottom:14px;
+}
+.rule-list ul { margin:0; }
+.rule-list li {
+  color:#D8DCE3;
+  font-size:14.5px;
+  padding:8px 0 8px 26px;
+  border-bottom:1px solid #2A3A5A;
+}
+.rule-list li:last-child { border-bottom:none; }
+.rule-list li::before { background:var(--teal); top:17px; }
+.rule-list li strong { color:#FFFFFF; }
+
+@media (max-width:720px) {
+  h1 { font-size:32px; }
+  h2 { font-size:24px; }
+  .container { padding:40px 20px 80px 20px; }
+  .kpi-card .kpi-meta { grid-template-columns:1fr; }
+  .scale { grid-template-columns:1fr; }
+  .topbar-inner { padding:14px 20px; }
+  .topbar .logos { gap:14px; }
+  .topbar .logos img { height:22px; }
+  .scenario { padding:20px 18px; }
+  .mock-sheet { font-size:11px; }
+  .mock-sheet td, .mock-sheet th { padding:9px 4px; font-size:11px; }
+  .mock-sheet th:first-child, .mock-sheet td:first-child { min-width:130px; padding-left:10px; font-size:11px; }
+  .mock-sheet .c-target::after { display:none; }
+}
+</style>
+</head>
+<body>
+<nav class="topbar">
+  <div class="topbar-inner">
+    <div class="logos">
+      <img src="assets/ctrl-logo.png" alt="CTRL">
+      <div class="divider"></div>
+      <img src="assets/enlinea-logo.png" alt="EnLínea Solutions">
+    </div>
+    <a href="index.html" class="back">← Volver al índice</a>
+  </div>
+</nav>
+
+<main class="container">
+  <p class="eyebrow">Guía educativa + Tracker Excel</p>
+  <h1>Guía de KPIs para CTRL</h1>
+  <div class="accent-line"></div>
+  <p class="lead">Cómo medir si la nueva estructura está funcionando. Este documento explica qué es un KPI, cómo leerlo, cuáles proponemos para CTRL (a nivel empresa y por rol), y cómo usar el Excel tracker que acompaña este entregable.</p>
+
+  <div class="toc">
+    <h4>Contenido</h4>
+    <ol>
+      <li><a href="#que-es">Qué es un KPI y para qué sirve</a></li>
+      <li><a href="#leer">Cómo leer un KPI</a></li>
+      <li><a href="#empresa">Los 5 KPIs de empresa</a></li>
+      <li><a href="#roles">KPIs por rol</a></li>
+      <li><a href="#tracker">Cómo usar el Excel tracker</a></li>
+      <li><a href="#ejemplo">Ejemplo paso a paso: un mes completo llenado</a></li>
+      <li><a href="#ritmo">Ritmo de revisión: semanal, mensual, trimestral</a></li>
+    </ol>
+  </div>
+
+  <h2 id="que-es">01 · Qué es un KPI y para qué sirve</h2>
+  <p>KPI viene del inglés <strong>Key Performance Indicator</strong> — indicador clave de desempeño. En simple: es un número que responde una pregunta concreta sobre el negocio. No es un reporte, no es una sensación. Es una cifra que cualquiera del equipo puede mirar y entender si algo está funcionando o no.</p>
+  <p>Un buen KPI tiene 4 características:</p>
+  <ul>
+    <li><strong>Es medible.</strong> Se puede contar, cronometrar o calcular. "Estamos creciendo" no es un KPI; "publicamos 20 piezas este mes vs. 15 el mes pasado" sí lo es.</li>
+    <li><strong>Tiene un dueño.</strong> Una persona es responsable de que ese número se mida y se reporte. Si es responsabilidad de todos, no es responsabilidad de nadie.</li>
+    <li><strong>Tiene una meta clara.</strong> Un número sin meta no sirve. "Vendimos 30 cuentas" solo tiene sentido si sabes si la meta era 20 o 50.</li>
+    <li><strong>Se revisa en un ritmo fijo.</strong> Semanal, mensual, trimestral. No vale medirlo cuando uno se acuerda.</li>
+  </ul>
+  <div class="callout">
+    <div class="label">Ejemplo aplicado a CTRL</div>
+    <p><strong>Pregunta del negocio:</strong> ¿los socios están dejando de operar el día a día?<br>
+    <strong>KPI:</strong> % del tiempo semanal de José y Valeria dedicado a estrategia, venta y dirección creativa.<br>
+    <strong>Meta:</strong> mínimo 60% del tiempo en estrategia al tercer mes.<br>
+    <strong>Responsable:</strong> el PM saca el dato del calendario compartido de los socios.<br>
+    <strong>Ritmo:</strong> se revisa en la reunión mensual de dirección.</p>
+  </div>
+
+  <h2 id="leer">02 · Cómo leer un KPI</h2>
+  <p>En el Excel tracker, cada KPI tiene cinco campos. Así se lee cualquiera de ellos:</p>
+  <table class="steps">
+    <thead><tr><th>Campo</th><th>Qué significa</th><th>Ejemplo</th></tr></thead>
+    <tbody>
+      <tr><td><strong>KPI</strong></td><td>El nombre del indicador.</td><td>Proyectos entregados en la fecha comprometida</td></tr>
+      <tr><td><strong>Unidad</strong></td><td>Cómo se expresa el número.</td><td>% (porcentaje)</td></tr>
+      <tr><td><strong>Meta</strong></td><td>El número al que se quiere llegar.</td><td>95% o más</td></tr>
+      <tr><td><strong>Medición</strong></td><td>Cómo se obtiene el dato.</td><td>Proyectos en fecha ÷ total proyectos del mes</td></tr>
+      <tr><td><strong>Responsable</strong></td><td>Quién lo mide y lo reporta.</td><td>Project Manager</td></tr>
+    </tbody>
+  </table>
+  <h3>Semáforo de colores en el tracker</h3>
+  <p>Cada celda mensual del Excel se pinta automáticamente según el resultado vs. la meta:</p>
+  <div class="scale">
+    <div class="s-green">Verde · cumple o supera la meta</div>
+    <div class="s-amber">Amarillo · entre 80% y 99% de la meta</div>
+    <div class="s-red">Rojo · por debajo del 80% de la meta</div>
+  </div>
+  <p>Esto permite ver en un segundo dónde está el foco del mes sin leer cada número en detalle.</p>
+
+  <h2 id="empresa">03 · Los 5 KPIs de empresa</h2>
+  <p>Estos son los indicadores generales de la estructura — miden si el cambio organizacional está funcionando a nivel CTRL. Se revisan en la reunión mensual de dirección.</p>
+  <div class="callout teal">
+    <div class="label">Por qué casi todos los mide el PM</div>
+    <p>El PM es el nodo de coordinación operativa de la nueva estructura: ya es dueño del tablero Notion, agenda las reuniones fijas, recibe las decisiones que quedan trancadas y coordina la comunicación con clientes. Por eso estos datos le llegan solos por el hecho de hacer su trabajo — no le agregan carga, solo los reporta al cierre del mes. Los socios no llenan nada: solo revisan el Dashboard en la reunión mensual.</p>
+  </div>
+
+  <div class="kpi-card">
+    <h4>1. Tiempo de los socios en estrategia</h4>
+    <p style="font-size:14px; margin-bottom:0;">Qué medimos: el % del tiempo semanal que José y Valeria dedican a estrategia, venta, dirección creativa y reuniones 1:1 — en vez de ejecución operativa. El PM saca el dato del calendario compartido de los socios (sin entrevistarlos): cuenta los bloques de agenda etiquetados como estratégicos vs. los operativos. La única cosa que hacen los socios es mantener su calendario con etiquetas claras.</p>
+    <div class="kpi-meta">
+      <div><span class="lbl">Unidad</span><strong>% de la semana laboral</strong></div>
+      <div><span class="lbl">Meta</span><strong>≥60% a los 90 días</strong></div>
+      <div><span class="lbl">Medición</span>PM revisa el calendario compartido semanalmente</div>
+      <div><span class="lbl">Responsable</span>Project Manager</div>
+    </div>
+  </div>
+
+  <div class="kpi-card">
+    <h4>2. Decisiones trancadas por contradicción entre socios</h4>
+    <p style="font-size:14px; margin-bottom:0;">Qué medimos: cuántas decisiones quedaron frenadas en la semana esperando que José y Valeria se pusieran de acuerdo, cuando la tabla de aprobaciones ya definía un dueño único.</p>
+    <div class="kpi-meta">
+      <div><span class="lbl">Unidad</span><strong>Conteo semanal</strong></div>
+      <div><span class="lbl">Meta</span><strong>0 por semana</strong></div>
+      <div><span class="lbl">Medición</span>Registro del PM al cierre de cada semana</div>
+      <div><span class="lbl">Responsable</span>Project Manager</div>
+    </div>
+  </div>
+
+  <div class="kpi-card">
+    <h4>3. Proyectos activos en el tablero de gestión</h4>
+    <p style="font-size:14px; margin-bottom:0;">Qué medimos: el % de los proyectos activos que tienen ficha con responsable, deadline y estado en el tablero Notion. Proyectos que siguen solo en WhatsApp no cuentan.</p>
+    <div class="kpi-meta">
+      <div><span class="lbl">Unidad</span><strong>%</strong></div>
+      <div><span class="lbl">Meta</span><strong>100%</strong></div>
+      <div><span class="lbl">Medición</span>Revisión quincenal del tablero</div>
+      <div><span class="lbl">Responsable</span>Project Manager</div>
+    </div>
+  </div>
+
+  <div class="kpi-card">
+    <h4>4. Tiempo de respuesta a clientes en canales operativos</h4>
+    <p style="font-size:14px; margin-bottom:0;">Qué medimos: tiempo promedio entre un mensaje operativo del cliente y la primera respuesta del PM o CM asignado (no cuentan los saludos automáticos).</p>
+    <div class="kpi-meta">
+      <div><span class="lbl">Unidad</span><strong>Horas</strong></div>
+      <div><span class="lbl">Meta</span><strong>Menos de 24h en horario laboral</strong></div>
+      <div><span class="lbl">Medición</span>Muestreo mensual del PM (5 cuentas al azar)</div>
+      <div><span class="lbl">Responsable</span>Project Manager</div>
+    </div>
+  </div>
+
+  <div class="kpi-card">
+    <h4>5. Asistencia a las reuniones fijas</h4>
+    <p style="font-size:14px; margin-bottom:0;">Qué medimos: el % de las reuniones fijas del mes (weekly kickoff, socios+PM, creativa, cierre semanal, mensual de dirección) que efectivamente ocurrieron. Si se caen, la estructura no está operando.</p>
+    <div class="kpi-meta">
+      <div><span class="lbl">Unidad</span><strong>%</strong></div>
+      <div><span class="lbl">Meta</span><strong>100% del calendario mensual</strong></div>
+      <div><span class="lbl">Medición</span>Checklist al cierre de cada mes</div>
+      <div><span class="lbl">Responsable</span>Project Manager</div>
+    </div>
+  </div>
+
+  <h2 id="roles">04 · KPIs por rol</h2>
+  <p>Cada rol ejecutor tiene sus propios indicadores. Son los números que cada persona mira para saber si está cumpliendo con lo que su rol promete. El equipo los llena al cierre de cada mes; los socios los revisan en la reunión mensual de dirección.</p>
+
+  <div class="role-block">
+    <h3>KPIs de negocio <span class="role-owner">los llena Administración · los revisan los socios</span></h3>
+    <p style="font-size:14px; color:var(--ink-soft); margin:-8px 0 16px;">Estos son los indicadores comerciales y financieros que tradicionalmente miran los dueños. Administración los llena porque ya tiene los datos (contratos firmados, facturación, cobros, cierre financiero semanal). Los socios no los llenan — los revisan junto con el Dashboard en la reunión mensual.</p>
+    <div class="kpi-card">
+      <h4>A. Nuevas cuentas cerradas en el trimestre</h4>
+      <div class="kpi-meta">
+        <div><span class="lbl">Unidad</span><strong>Cuentas</strong></div>
+        <div><span class="lbl">Meta</span><strong>Definir en planeación trimestral</strong></div>
+        <div><span class="lbl">Medición</span>Conteo de contratos firmados del trimestre</div>
+        <div><span class="lbl">Responsable</span>Administración</div>
+      </div>
+    </div>
+    <div class="kpi-card">
+      <h4>B. Margen promedio por proyecto</h4>
+      <div class="kpi-meta">
+        <div><span class="lbl">Unidad</span><strong>% (ingresos − costos) / ingresos</strong></div>
+        <div><span class="lbl">Meta</span><strong>Definir con base en histórico CTRL</strong></div>
+        <div><span class="lbl">Medición</span>Cálculo mensual desde el cierre financiero</div>
+        <div><span class="lbl">Responsable</span>Administración</div>
+      </div>
+    </div>
+    <div class="kpi-card">
+      <h4>C. Clientes recurrentes (retención)</h4>
+      <div class="kpi-meta">
+        <div><span class="lbl">Unidad</span><strong>% de clientes que renuevan o siguen activos</strong></div>
+        <div><span class="lbl">Meta</span><strong>≥80%</strong></div>
+        <div><span class="lbl">Medición</span>Clientes activos este trimestre ÷ trimestre anterior</div>
+        <div><span class="lbl">Responsable</span>Administración</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="role-block">
+    <h3>Dirección Creativa <span class="role-owner">Fiorella</span></h3>
+    <div class="kpi-card">
+      <h4>A. Piezas aprobadas a la primera revisión</h4>
+      <div class="kpi-meta">
+        <div><span class="lbl">Unidad</span><strong>%</strong></div>
+        <div><span class="lbl">Meta</span><strong>≥70%</strong></div>
+        <div><span class="lbl">Medición</span>Piezas aprobadas sin cambios en la 1ª revisión ÷ total piezas del mes</div>
+        <div><span class="lbl">Responsable</span>Dirección Creativa</div>
+      </div>
+    </div>
+    <div class="kpi-card">
+      <h4>B. Calendarios creativos cerrados antes del día 25</h4>
+      <div class="kpi-meta">
+        <div><span class="lbl">Unidad</span><strong>% de clientes</strong></div>
+        <div><span class="lbl">Meta</span><strong>100%</strong></div>
+        <div><span class="lbl">Medición</span>Clientes con calendario del mes siguiente aprobado al día 25</div>
+        <div><span class="lbl">Responsable</span>Dirección Creativa</div>
+      </div>
+    </div>
+    <div class="kpi-card">
+      <h4>C. Reuniones creativas semanales cumplidas</h4>
+      <div class="kpi-meta">
+        <div><span class="lbl">Unidad</span><strong>%</strong></div>
+        <div><span class="lbl">Meta</span><strong>100% de las del mes</strong></div>
+        <div><span class="lbl">Medición</span>Conteo de reuniones de miércoles realizadas</div>
+        <div><span class="lbl">Responsable</span>Dirección Creativa</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="role-block">
+    <h3>Project Manager <span class="role-owner">Laura</span></h3>
+    <div class="kpi-card">
+      <h4>A. Proyectos entregados en la fecha comprometida</h4>
+      <div class="kpi-meta">
+        <div><span class="lbl">Unidad</span><strong>%</strong></div>
+        <div><span class="lbl">Meta</span><strong>≥95%</strong></div>
+        <div><span class="lbl">Medición</span>Proyectos en fecha ÷ total proyectos cerrados del mes</div>
+        <div><span class="lbl">Responsable</span>Project Manager</div>
+      </div>
+    </div>
+    <div class="kpi-card">
+      <h4>B. Proyectos dentro del presupuesto operativo</h4>
+      <div class="kpi-meta">
+        <div><span class="lbl">Unidad</span><strong>%</strong></div>
+        <div><span class="lbl">Meta</span><strong>≥90%</strong></div>
+        <div><span class="lbl">Medición</span>Proyectos sin desviación &gt;5% del presupuesto ÷ total del mes</div>
+        <div><span class="lbl">Responsable</span>Project Manager</div>
+      </div>
+    </div>
+    <div class="kpi-card">
+      <h4>C. Tiempo promedio de respuesta a clientes</h4>
+      <div class="kpi-meta">
+        <div><span class="lbl">Unidad</span><strong>Horas</strong></div>
+        <div><span class="lbl">Meta</span><strong>Menos de 24h</strong></div>
+        <div><span class="lbl">Medición</span>Muestreo de 5 conversaciones del mes por cliente</div>
+        <div><span class="lbl">Responsable</span>Project Manager</div>
+      </div>
+    </div>
+    <div class="kpi-card">
+      <h4>D. Tablero de proyectos actualizado al día</h4>
+      <div class="kpi-meta">
+        <div><span class="lbl">Unidad</span><strong>Sí / No semanal</strong></div>
+        <div><span class="lbl">Meta</span><strong>Sí en todas las semanas del mes</strong></div>
+        <div><span class="lbl">Medición</span>Revisión del tablero cada viernes</div>
+        <div><span class="lbl">Responsable</span>Project Manager</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="role-block">
+    <h3>Administración <span class="role-owner">Karla</span></h3>
+    <div class="kpi-card">
+      <h4>A. Días promedio de cobro (DSO)</h4>
+      <div class="kpi-meta">
+        <div><span class="lbl">Unidad</span><strong>Días</strong></div>
+        <div><span class="lbl">Meta</span><strong>≤30 días</strong></div>
+        <div><span class="lbl">Medición</span>Promedio de días entre factura emitida y pago recibido</div>
+        <div><span class="lbl">Responsable</span>Administración</div>
+      </div>
+    </div>
+    <div class="kpi-card">
+      <h4>B. Pagos a proveedores en fecha</h4>
+      <div class="kpi-meta">
+        <div><span class="lbl">Unidad</span><strong>%</strong></div>
+        <div><span class="lbl">Meta</span><strong>100%</strong></div>
+        <div><span class="lbl">Medición</span>Pagos dentro del plazo acordado ÷ total de pagos del mes</div>
+        <div><span class="lbl">Responsable</span>Administración</div>
+      </div>
+    </div>
+    <div class="kpi-card">
+      <h4>C. Entregables cargados al Drive del cliente en menos de 48h</h4>
+      <div class="kpi-meta">
+        <div><span class="lbl">Unidad</span><strong>%</strong></div>
+        <div><span class="lbl">Meta</span><strong>100%</strong></div>
+        <div><span class="lbl">Medición</span>Entregables subidos en menos de 48h post-aprobación ÷ total del mes</div>
+        <div><span class="lbl">Responsable</span>Administración</div>
+      </div>
+    </div>
+    <div class="kpi-card">
+      <h4>D. Cierre financiero semanal entregado</h4>
+      <div class="kpi-meta">
+        <div><span class="lbl">Unidad</span><strong>% de semanas del mes</strong></div>
+        <div><span class="lbl">Meta</span><strong>100%</strong></div>
+        <div><span class="lbl">Medición</span>Viernes con cierre enviado a Valeria</div>
+        <div><span class="lbl">Responsable</span>Administración</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="role-block">
+    <h3>Community Managers <span class="role-owner">Valeria CM + equipo</span></h3>
+    <div class="kpi-card">
+      <h4>A. Publicaciones entregadas según calendario</h4>
+      <div class="kpi-meta">
+        <div><span class="lbl">Unidad</span><strong>%</strong></div>
+        <div><span class="lbl">Meta</span><strong>100%</strong></div>
+        <div><span class="lbl">Medición</span>Publicaciones realizadas ÷ publicaciones planificadas en el calendario del mes</div>
+        <div><span class="lbl">Responsable</span>CM por cuenta</div>
+      </div>
+    </div>
+    <div class="kpi-card">
+      <h4>B. Tiempo de respuesta a comentarios y DMs</h4>
+      <div class="kpi-meta">
+        <div><span class="lbl">Unidad</span><strong>Horas</strong></div>
+        <div><span class="lbl">Meta</span><strong>Menos de 12h en horario laboral</strong></div>
+        <div><span class="lbl">Medición</span>Muestreo semanal de la bandeja de cada cuenta</div>
+        <div><span class="lbl">Responsable</span>CM por cuenta</div>
+      </div>
+    </div>
+    <div class="kpi-card">
+      <h4>C. Engagement promedio por cuenta</h4>
+      <div class="kpi-meta">
+        <div><span class="lbl">Unidad</span><strong>% (interacciones ÷ alcance)</strong></div>
+        <div><span class="lbl">Meta</span><strong>Definir baseline mes 1, mejorar mes a mes</strong></div>
+        <div><span class="lbl">Medición</span>Métricas nativas de Meta Business Suite</div>
+        <div><span class="lbl">Responsable</span>CM por cuenta</div>
+      </div>
+    </div>
+    <div class="kpi-card">
+      <h4>D. Reporte mensual entregado al cliente en los primeros 5 días del mes</h4>
+      <div class="kpi-meta">
+        <div><span class="lbl">Unidad</span><strong>% de clientes</strong></div>
+        <div><span class="lbl">Meta</span><strong>100%</strong></div>
+        <div><span class="lbl">Medición</span>Reportes enviados antes del día 5 ÷ total de cuentas activas</div>
+        <div><span class="lbl">Responsable</span>CM por cuenta</div>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="tracker">05 · Cómo usar el Excel tracker — paso a paso</h2>
+  <p>El archivo <strong>CTRL_KPIs_Tracker.xlsx</strong> viene con todo listo. No hay que crear fórmulas ni inventar nada. Solo hay que <strong>llenar un número</strong> al cierre de cada mes. Así de simple.</p>
+
+  <div class="callout teal">
+    <div class="label">Quién llena y quién revisa</div>
+    <p><strong>Llena el equipo</strong> (PM y responsables de cada rol). <strong>Revisan los socios</strong> (José y Valeria) — abren el Dashboard en la reunión mensual y miran los semáforos. Los socios <em>no</em> tienen que meter números a mano; solo ver cómo viene el mes.</p>
+  </div>
+
+  <h3>Paso 1 · Abrir el Excel</h3>
+  <p>Abre el archivo. Vas a ver 4 pestañas abajo: <strong>Guía</strong>, <strong>Metas</strong>, <strong>Datos</strong> y <strong>Dashboard</strong>. Empieza siempre por Datos — ahí es donde se llena.</p>
+
+  <h3>Paso 2 · Ir a la pestaña "Datos mensuales"</h3>
+  <p>Cada fila es un KPI (por ejemplo: "% de proyectos en el tablero"). Cada columna es un mes (Enero, Febrero, Marzo…). Buscas tu fila, buscas el mes que terminó, y escribes el número. Solo eso.</p>
+  <p>Ejemplo: si en marzo tuvimos 18 proyectos activos y 17 estaban cargados en Notion, el número que va en la celda de marzo es <strong>94%</strong>. La celda se pinta sola de amarillo o verde según la meta.</p>
+
+  <h3>Paso 3 · No tocar las celdas de colores</h3>
+  <p>Las celdas que ya están verdes, amarillas o rojas se pintan solas. No hay que colorear nada a mano. Si ves que una celda quedó roja, no la borres — esa es la señal de que ese KPI no llegó a la meta y toca hablarlo en la reunión mensual.</p>
+
+  <h3>Paso 4 · Abrir el Dashboard en la reunión mensual</h3>
+  <p>El primer día del mes, el PM abre la pestaña <strong>Dashboard</strong> y la comparte en pantalla con José y Valeria. Ahí se ven todos los KPIs en gráficos, con los semáforos. No hay que leer número por número: se miran los colores, se habla de los rojos, se define una acción, y listo.</p>
+
+  <h3>¿Y las metas?</h3>
+  <p>Las metas ya vienen cargadas en la pestaña <strong>Metas trimestrales</strong>. Cada tres meses los socios deciden si siguen siendo correctas. Si un KPI está en verde hace 3 meses seguidos, probablemente la meta está baja y hay que subirla. Si siempre está rojo, toca revisar si la meta es realista o si el problema es otro.</p>
+
+  <div class="callout navy">
+    <div class="label">Regla de oro</div>
+    <p>Un KPI que nadie llena se borra. Si un mes la fila de un indicador queda vacía, ese KPI se saca del tracker o se reemplaza por otro que sí se pueda medir. No se arrastran KPIs muertos.</p>
+  </div>
+
+  <h2 id="ejemplo">06 · Ejemplo paso a paso — así se llenaría un mes completo</h2>
+  <p>Para que nadie se trabe al abrir el Excel por primera vez, acá va un ejemplo 100% hipotético de cómo se llena el tracker al cierre de un mes. <strong>Los clientes, los números y los casos son inventados</strong> — es solo para enseñar la mecánica visualmente. El equipo puede usar este mismo ejemplo para entrenar a nuevos integrantes.</p>
+
+  <div class="callout">
+    <div class="label">Situación del ejemplo</div>
+    <p>Es <strong>1 de mayo</strong>. Laura (PM) llega a la oficina. Le toca cerrar abril en el tracker. Abre el archivo, va a la pestaña <strong>Datos mensuales</strong> y empieza a llenar KPI por KPI. Esto es lo que hace en cada celda.</p>
+  </div>
+
+  <!-- Caso 1 -->
+  <div class="scenario">
+    <span class="scene-label">Caso 1 · KPI del PM</span>
+    <h4>Proyectos entregados en la fecha comprometida</h4>
+    <p class="narration">En abril, CTRL cerró <strong>17 proyectos</strong> entre producciones, eventos y entregables mensuales. De esos 17, <strong>15 salieron en la fecha comprometida</strong> al cliente. <strong>2 se atrasaron</strong>: uno porque el cliente aprobó tarde, otro por un proveedor. La meta de este KPI es <strong>≥95%</strong>.</p>
+
+    <table class="mock-sheet">
+      <thead>
+        <tr><th>KPI</th><th>Ene</th><th>Feb</th><th>Mar</th><th>Abr</th><th>May</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Proyectos en fecha (%)</td>
+          <td class="c-green">95%</td>
+          <td class="c-amber">92%</td>
+          <td class="c-green">98%</td>
+          <td class="c-target">?</td>
+          <td class="c-empty">—</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="calc-box">
+      Cálculo:
+      <span class="cmath">15 ÷ 17 = 0.882 → 88%</span>
+      En la celda de <strong>Abr</strong> Laura escribe solo el número: <code style="background:#F6F7F9; padding:2px 8px; border-radius:4px; font-weight:700;">88</code>. El Excel pinta la celda sola: <span class="pill amber">Amarillo</span> porque está entre 80% y 94% (debajo de la meta del 95%, pero encima del piso del 80% que sería rojo).
+    </div>
+
+    <p class="narration" style="margin-bottom:0;"><strong>Cómo queda la fila después de llenarla:</strong></p>
+    <table class="mock-sheet">
+      <thead>
+        <tr><th>KPI</th><th>Ene</th><th>Feb</th><th>Mar</th><th>Abr</th><th>May</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Proyectos en fecha (%)</td>
+          <td class="c-green">95%</td>
+          <td class="c-amber">92%</td>
+          <td class="c-green">98%</td>
+          <td class="c-amber">88%</td>
+          <td class="c-empty">—</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="narration" style="margin-bottom:0;"><strong>Qué hace Laura después:</strong> no cambia el color a mano, no escribe notas en la celda. Anota en su libreta que en la reunión mensual hay que hablar del motivo de los atrasos, y sigue con el próximo KPI.</p>
+  </div>
+
+  <!-- Caso 2 -->
+  <div class="scenario">
+    <span class="scene-label">Caso 2 · KPI de Community Manager</span>
+    <h4>Publicaciones entregadas según calendario</h4>
+    <p class="narration">Este KPI se mide <strong>por cuenta</strong>, no global. Cada CM llena su fila por cada cliente que maneja. En el ejemplo hay dos cuentas hipotéticas: <strong>Marca Demo</strong> (llevada por Valeria CM) y <strong>Nova Café</strong> (llevada por Laura). Ambas son inventadas. Meta del KPI: <strong>100%</strong>.</p>
+
+    <p class="narration"><strong>Marca Demo — Valeria CM</strong><br>Calendario de abril: <strong>22 publicaciones planificadas</strong>. Valeria CM entregó <strong>22 de 22</strong>.</p>
+    <div class="calc-box">
+      <span class="cmath">22 ÷ 22 = 1.00 → 100%</span>
+      En la celda escribe <code style="background:#F6F7F9; padding:2px 8px; border-radius:4px; font-weight:700;">100</code>. Resultado: <span class="pill green">Verde</span>.
+    </div>
+
+    <p class="narration"><strong>Nova Café — Laura CM</strong><br>Calendario de abril: <strong>22 publicaciones planificadas</strong>. Laura entregó <strong>18 de 22</strong> (4 se cayeron porque el cliente no mandó los productos a tiempo para las fotos).</p>
+    <div class="calc-box">
+      <span class="cmath">18 ÷ 22 = 0.818 → 82%</span>
+      En la celda escribe <code style="background:#F6F7F9; padding:2px 8px; border-radius:4px; font-weight:700;">82</code>. Resultado: <span class="pill amber">Amarillo</span>.
+    </div>
+
+    <table class="mock-sheet">
+      <thead>
+        <tr><th>KPI · Publicaciones según calendario</th><th>Ene</th><th>Feb</th><th>Mar</th><th>Abr</th><th>May</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Marca Demo (Valeria CM)</td>
+          <td class="c-green">100%</td>
+          <td class="c-green">100%</td>
+          <td class="c-amber">95%</td>
+          <td class="c-green">100%</td>
+          <td class="c-empty">—</td>
+        </tr>
+        <tr>
+          <td>Nova Café (Laura CM)</td>
+          <td class="c-amber">90%</td>
+          <td class="c-green">100%</td>
+          <td class="c-green">100%</td>
+          <td class="c-amber">82%</td>
+          <td class="c-empty">—</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout" style="margin-top:18px;">
+      <div class="label">Detalle importante</div>
+      <p>El KPI se reporta igual aunque la causa del atraso sea del cliente. <strong>El número es el número.</strong> El motivo ("el cliente no mandó los productos") se discute en la reunión mensual y sirve para tomar acción — por ejemplo, pedir el material con más anticipación — pero no se "perdona" el color. Pintar en verde una cuenta que no entregó porque "no fue culpa nuestra" daña la utilidad del tracker.</p>
+    </div>
+  </div>
+
+  <!-- Caso 3 -->
+  <div class="scenario">
+    <span class="scene-label">Caso 3 · KPI que no es porcentaje</span>
+    <h4>Tiempo de respuesta a clientes (en horas)</h4>
+    <p class="narration">No todos los KPIs son porcentajes. Algunos son <strong>horas</strong>, <strong>días</strong> o <strong>conteos simples</strong>. Este se mide en horas. Meta: <strong>menos de 12h</strong> de respuesta en horario laboral.</p>
+
+    <div class="callout" style="background:#FFF8D1; border-left-color:#D9A443;">
+      <div class="label" style="color:#8A6210;">Para qué sirve este KPI</div>
+      <p>Mide una cosa concreta: <strong>¿los clientes están esperando demasiado por una respuesta?</strong> Si el número sube mes a mes, es señal de que el equipo está saturado o que hay cuentas desatendidas. Si baja, la operación está fluyendo bien. Es un KPI crítico porque uno de los hallazgos principales fue que toda la operación de CTRL vive en WhatsApp con 50-80 grupos activos — si ese es el canal principal con clientes, entonces medir qué tan rápido se responde ahí <strong>es medir si la operación está fluyendo o si se está atascando</strong>.</p>
+    </div>
+
+    <div class="callout">
+      <div class="label">Quién mide este KPI — flexibilidad</div>
+      <p>En el ejemplo lo hace <strong>Laura (PM)</strong> porque en la estructura nueva la comunicación operativa con clientes pasa a ser responsabilidad del Project Manager — es parte de su rol. En la situación actual, es Karla quien revisa los 50-80 grupos de WhatsApp cada mañana; ese es justamente uno de los problemas que la nueva estructura resuelve, porque Administración no debería estar cuidando la bandeja operativa de clientes.</p>
+      <p style="margin-top:10px;"><strong>Dicho eso</strong>: si ustedes deciden que tiene más sentido que este KPI lo siga midiendo Karla (o Administración en general), también funciona. Lo importante no es <em>quién</em> saca el número, sino que <strong>una sola persona</strong> se haga dueña del KPI y lo reporte consistentemente cada mes. El documento lo asigna al PM por coherencia con el modelo propuesto, pero la decisión final de quién lo lleva es de ustedes.</p>
+    </div>
+
+    <div class="callout">
+      <div class="label">Primera aclaración — no hay cronómetro</div>
+      <p><strong>Nadie se sienta con un reloj a cronometrar mensajes.</strong> Eso sería imposible y absurdo. Lo que pasa es mucho más simple, y se llama <strong>muestreo</strong>.</p>
+    </div>
+
+    <p class="narration"><strong>¿Qué es "muestreo"?</strong><br>Muestreo significa <strong>tomar una muestra pequeña en vez de medir todo</strong>. Es la misma lógica que usa una encuesta: no se le pregunta a los 4 millones de panameños, se le pregunta a 500 y con eso se saca una tendencia confiable. Acá es igual: no se miden los miles de mensajes del mes, se miran 5 conversaciones al azar y con eso se saca el promedio.</p>
+
+    <p class="narration"><strong>Cómo lo hace Laura en la vida real — 15 minutos al mes, una sola vez:</strong></p>
+    <ul>
+      <li>Un día de fin de mes abre WhatsApp (o Meta Business Suite).</li>
+      <li>Elige <strong>5 conversaciones al azar</strong> de 5 clientes distintos.</li>
+      <li>En cada una busca <strong>un mensaje del cliente pidiendo algo</strong> ("necesito el brief", "¿cuándo llega el material?", etc.).</li>
+      <li><strong>WhatsApp ya muestra la hora de cada mensaje automáticamente</strong> al lado de cada burbuja. Laura mira la hora del mensaje del cliente y la hora de la primera respuesta útil del equipo. Resta una de la otra con la calculadora del teléfono.</li>
+      <li>Ejemplo: cliente escribió a las 9:00 am, el PM respondió a la 1:00 pm → <strong>4 horas</strong>.</li>
+      <li>Repite con los otros 4 clientes. Promedia los 5 números. Ese es el KPI del mes.</li>
+    </ul>
+    <p class="narration"><strong>Cero cronómetros. Cero apps nuevas.</strong> Solo leer los timestamps que WhatsApp ya guarda y hacer una resta con la calculadora del teléfono.</p>
+
+    <p class="narration"><strong>Así se ve el muestreo de abril — las 5 conversaciones que eligió Laura:</strong></p>
+    <table class="mock-sheet">
+      <thead>
+        <tr><th>Conversación muestreada</th><th>Cliente escribió</th><th>Equipo respondió</th><th>Diferencia</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Cliente A</td><td>09:00 am</td><td>01:00 pm</td><td class="c-green">4h</td></tr>
+        <tr><td>Cliente B</td><td>10:30 am</td><td>04:30 pm</td><td class="c-green">6h</td></tr>
+        <tr><td>Cliente C</td><td>08:00 am</td><td>04:00 pm</td><td class="c-green">8h</td></tr>
+        <tr><td>Cliente D</td><td>11:00 am</td><td>02:00 pm</td><td class="c-green">3h</td></tr>
+        <tr><td>Cliente E</td><td>09:00 am</td><td>06:00 pm</td><td class="c-green">9h</td></tr>
+      </tbody>
+    </table>
+
+    <div class="calc-box">
+      Promedio de los 5 tiempos:
+      <span class="cmath">(4 + 6 + 8 + 3 + 9) ÷ 5 = 30 ÷ 5 = 6h</span>
+      6h está muy debajo de la meta de 12h → <span class="pill green">Verde</span>.
+      En la celda del Excel, Laura escribe literalmente <code style="background:#F6F7F9; padding:2px 8px; border-radius:4px; font-weight:700;">6</code> — no "6h", no "6 horas". El Excel ya sabe que esa fila se mide en horas, lo dice el encabezado.
+    </div>
+
+    <p class="narration" style="margin-top:18px;"><strong>Y así va quedando la fila mes a mes:</strong></p>
+    <table class="mock-sheet">
+      <thead>
+        <tr><th>KPI · Respuesta a clientes (horas)</th><th>Ene</th><th>Feb</th><th>Mar</th><th>Abr</th><th>May</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Promedio mensual (horas)</td>
+          <td class="c-red">18h</td>
+          <td class="c-amber">14h</td>
+          <td class="c-green">9h</td>
+          <td class="c-green">6h</td>
+          <td class="c-empty">—</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="narration" style="margin-bottom:0;">La fila cuenta una historia: empezó en rojo en enero (18h — el equipo tardaba casi dos días laborales en responder), fue bajando mes a mes, y llegó a verde en abril (6h). Esa curva de mejora es lo que en la reunión mensual se celebra. Si hubiera pasado al revés, sería la señal de que el equipo está saturado o que hay cuentas desatendidas, y ahí toca accionar.</p>
+  </div>
+
+  <div class="rule-list">
+    <div class="label">Reglas que atan todo</div>
+    <ul>
+      <li><strong>Una celda se llena con un número y nada más.</strong> Sin texto, sin unidad, sin comentario. Si es 88%, se escribe <code style="background:#2A3A5A; padding:2px 6px; border-radius:3px;">88</code>. Si son 6 horas, se escribe <code style="background:#2A3A5A; padding:2px 6px; border-radius:3px;">6</code>.</li>
+      <li><strong>Los colores se pintan solos.</strong> Si una celda queda blanca después de llenarla, es porque el número entró como texto. Borra y vuelve a escribir el número.</li>
+      <li><strong>Nunca dejes una celda vacía si el mes ya cerró.</strong> Si de verdad no hay dato, escribe <code style="background:#2A3A5A; padding:2px 6px; border-radius:3px;">N/A</code> — pero eso es la excepción, no la norma.</li>
+      <li><strong>Un mes entero de llenado toma entre 20 y 40 minutos.</strong> Si te toma más, es porque estás calculando cosas que el Excel ya calcula solo, o porque no tienes los datos a la mano — eso en sí mismo es información: ajusta la medición o la fuente del dato.</li>
+      <li><strong>El número es el número.</strong> No hay "peros", no hay "es que el cliente…". Las causas se discuten en la reunión mensual, pero no se maquilla el color.</li>
+    </ul>
+  </div>
+
+  <h2 id="ritmo">07 · Quién revisa qué y cuándo</h2>
+  <p>Tres ritmos, cada uno con un dueño claro. El equipo llena; los socios revisan.</p>
+  <h3>Semanal — lo revisa el PM</h3>
+  <p>En las reuniones semanales, el PM mira los KPIs que no pueden esperar al mes: tablero actualizado, respuesta a clientes, decisiones trancadas. Si hay algo en rojo, lo levanta en el momento.</p>
+  <h3>Mensual — lo revisan los socios con el PM</h3>
+  <p>El primer día de cada mes, José y Valeria abren el Dashboard junto con el PM. Miran los 5 KPIs de empresa y los de cada rol. Identifican rojos, discuten por qué, definen la acción. El PM es quien trae el Dashboard abierto a la reunión.</p>
+  <h3>Trimestral — lo deciden los socios</h3>
+  <p>Cada tres meses, José y Valeria revisan si las metas siguen teniendo sentido. Este es el único momento en que los socios tocan el Excel directamente — para ajustar la pestaña de Metas.</p>
+
+  <div class="download-box">
+    <h4>Archivo Excel del tracker</h4>
+    <p>Todo lo descrito en esta guía está listo para usar en el archivo Excel que viene con este entregable.</p>
+    <a href="CTRL_KPIs_Tracker.xlsx" download>Descargar CTRL_KPIs_Tracker.xlsx</a>
+  </div>
+
+  <p style="margin-top:48px; text-align:center;"><a href="index.html" style="color:var(--teal-dark); font-weight:600;">← Volver al índice del entregable</a></p>
+</main>
+
+<footer class="page-footer">
+  Preparado por <strong style="color:var(--ink);">EnLínea Solutions</strong> · Juan David Valdés · jvaldes@enlineasolutions.com · Abril 2026
+</footer>
+</body>
+</html>
